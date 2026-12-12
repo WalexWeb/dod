@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Dod {
+  id String @id @default(uuid())
+
+  date            String
+  time            String
+
+  program         ProgramItem[]
+  specializations Specialization[]
+  photos          Photo[]
+  registrations   Registration[]
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@map(name: "dod")
+}
+
+model ProgramItem {
+  id          String @id @default(uuid())
+  time        String
+  title       String
+  place       String
+  description String
+  sortOrder   Int    @default(0) @map(name: "sort_order")
+
+  dodId String @map(name: "dod_id")
+  dod   Dod    @relation(fields: [dodId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([dodId])
+  @@map(name: "program_item")
+}
+
+model Specialization {
+  id        String @id
+  short     String
+  title     String
+  desc      String
+  code      String
+  specialty String
+  sortOrder Int    @default(0) @map(name: "sort_order")
+
+  dodId String @map(name: "dod_id")
+  dod   Dod    @relation(fields: [dodId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([dodId])
+  @@map(name: "specialization")
+}
+
+enum ParticipantType {
+  APPLICANT
+  PARENT
+  TEACHER
+}
+
+model Registration {
+  id              String          @id @default(uuid())
+  name            String
+  participantType ParticipantType @default(APPLICANT)
+
+  dodId String? @map(name: "dod_id")
+  dod   Dod?    @relation(fields: [dodId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@map(name: "registration")
+}
+
+model Photo {
+  id        String @id @default(uuid())
+  src       String
+  caption   String
+  sortOrder Int    @default(0) @map(name: "sort_order")
+
+  dodId String @map(name: "dod_id")
+  dod   Dod    @relation(fields: [dodId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([dodId])
+  @@map(name: "photo")
+}

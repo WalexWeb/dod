@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mvd-dark: #0a1a30;
+  --color-mvd-navy: #0f2a4a;
+  --color-mvd-blue: #1e4b85;
+  --color-mvd-accent: #d4af37;
+  --color-mvd-accent-light: #e9c968;
+  --color-mvd-light: #f5f6fa;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-mvd-light text-mvd-dark antialiased;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+/* Плавное появление фокуса у инпутов */
+input,
+select,
+textarea {
+  @apply transition;
+}
